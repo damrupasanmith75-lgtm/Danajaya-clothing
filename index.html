@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c27"><meta name="description" content="Dhanajaya Clothy Private Shop Management">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>Dhanajaya Clothy | Shop Manager</title>
+</head>
+<body>
+<div id="splash" class="splash"><div class="splash-mark"><span>✦</span><b>DHANAJAYA</b><strong>CLOTHY</strong><small>CLOTHING & HOME COLLECTION</small></div><div class="loader"></div></div>
+<header class="topbar">
+ <button class="brand" id="brandHome" aria-label="Home"><span class="brand-icon">D</span><span><b>DHANAJAYA <em>CLOTHY</em></b><small>CLOTHING & HOME COLLECTION</small></span></button>
+ <div class="top-actions"><span class="secure"><i></i> PRIVATE OWNER</span><button id="logoutBtn" class="btn outline hidden">Logout</button></div>
+</header>
+<main>
+<div id="setupNotice" class="notice hidden">Setup අවසන් කිරීමට <b>config.js</b> තුළ Supabase Project URL සහ anon key දමා, Supabase SQL Editor එකේ <b>schema.sql</b> ධාවනය කරන්න.</div>
+<section id="loginView" class="login-wrap">
+ <div class="login-art"><div class="orbit"></div><div class="monogram">D</div><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="login-art-copy"><h2>Style your store.<br><i>Own your numbers.</i></h2><p>One elegant place for stock, sales and daily business insights.</p></div></div>
+ <div class="login-card"><div class="eyebrow">OWNER ACCESS ONLY</div><h1>Welcome back</h1><p class="muted">ඔබගේ වෙළඳසැලේ පෞද්ගලික පද්ධතියට ඇතුළු වන්න.</p>
+  <form id="loginForm"><label>Email address<input id="email" type="email" autocomplete="username" placeholder="Owner email" required></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password" required></label><button class="btn primary wide" type="submit">Secure Login <span>→</span></button></form><p id="loginMsg" class="msg"></p><small class="hint">Owner account එක Supabase Authentication තුළින් පමණක් සාදන්න.</small>
+ </div>
+</section>
+<section id="appView" class="hidden">
+ <div class="welcome"><div><div class="eyebrow">YOUR BUSINESS AT A GLANCE</div><h1>ආයුබෝවන්! <span>දනජය ක්ලෝති</span></h1><p class="muted">අද වෙළඳසැලේ තත්ත්වය මෙතැනින් බලන්න.</p></div><div class="today-pill" id="todayLabel"></div></div>
+ <nav class="nav"><button class="active" data-tab="dashboard">⌂ <span>Overview</span></button><button data-tab="products">▦ <span>භාණ්ඩ / Stock</span></button><button data-tab="sales">＋ <span>Quick Sale</span></button><button data-tab="reports">▤ <span>Reports</span></button></nav>
+ <section id="dashboard" class="tab">
+  <div class="stats">
+   <article class="metric"><span class="metric-icon">↗</span><small>අද විකුණුම් මුදල</small><strong id="todaySales">රු. 0.00</strong><label>Today · Cash</label></article>
+   <article class="metric"><span class="metric-icon">▤</span><small>අද විකුණූ ඒකක</small><strong id="todayUnits">0</strong><label>Items sold today</label></article>
+   <article class="metric"><span class="metric-icon">▦</span><small>දැනට ඉතිරි තොගය</small><strong id="stockUnits">0</strong><label>Units in stock</label></article>
+   <article class="metric"><span class="metric-icon">!</span><small>අවධානය අවශ්‍ය භාණ්ඩ</small><strong id="attentionCount">0</strong><label>Low / Out of stock</label></article>
+  </div>
+  <div class="dash-grid"><article class="surface"><div class="section-head"><div><div class="eyebrow">INVENTORY STATUS</div><h2>තොග තත්ත්වය</h2></div><button class="text-btn" data-goto="products">සියල්ල බලන්න →</button></div><div id="stockSummary" class="stock-summary"></div></article>
+  <article class="surface"><div class="section-head"><div><div class="eyebrow">QUICK INSIGHT</div><h2>අද සාරාංශය</h2></div></div><div class="insight"><span>අද විකුණුම් ගණන</span><b id="todayCount">0</b></div><div class="insight"><span>අද දළ ලාභය</span><b id="todayProfit">රු. 0.00</b></div><div class="insight"><span>මුළු භාණ්ඩ වර්ග</span><b id="productCount">0</b></div><button class="btn primary wide" data-goto="sales">＋ ඉක්මන් විකුණුමක්</button></article></div>
+  <article class="surface"><div class="section-head"><div><div class="eyebrow">ATTENTION</div><h2>ඉවර වෙන්න ළඟ / අවසන් භාණ්ඩ</h2></div></div><div id="alertsList" class="rows"></div></article>
+ </section>
+ <section id="products" class="tab hidden">
+  <div class="section-head page-head"><div><div class="eyebrow">INVENTORY MANAGEMENT</div><h1>භාණ්ඩ සහ තොග</h1><p class="muted">භාණ්ඩ ඇතුළත් කරන්න, ඉතිරි තොගය සහ විකුණූ ප්‍රමාණය බලන්න.</p></div><button class="btn primary" id="showProductForm">＋ භාණ්ඩයක් එක් කරන්න</button></div>
+  <form id="productForm" class="surface formgrid hidden"><h2 class="full">නව භාණ්ඩය</h2><label>භාණ්ඩ නම<input id="pname" required placeholder="උදා: Ladies Printed T-Shirt"></label><label>කාණ්ඩය<select id="pcat"><option>Denim</option><option>Ladies T-Shirts</option><option>Boys T-Shirts</option><option>Bedsheets</option><option>Fitted Mattress Covers</option><option>Dresses</option><option>Trousers</option><option>වෙනත්</option></select></label><label>Size / විස්තර<input id="pvariant" placeholder="Double / Triple / Printed / M / L"></label><label>මිලදී ගත් මිල (රු.)<input id="pcost" type="number" min="0" step=".01" required></label><label>විකුණුම් මිල (රු.)<input id="pprice" type="number" min="0" step=".01" required></label><label>දැනට ඇති තොගය<input id="pqty" type="number" min="0" step="1" required></label><label>අඩු තොග සීමාව<input id="pmin" type="number" min="0" value="3"></label><div class="form-actions full"><button class="btn primary" type="submit">Save භාණ්ඩය</button><button class="btn outline" type="button" id="cancelProduct">අවලංගු</button></div></form>
+  <div class="toolbar"><input id="productSearch" placeholder="⌕ භාණ්ඩ නම / කාණ්ඩය සොයන්න..."><select id="stockFilter"><option value="all">සියලුම තොග</option><option value="low">අඩු තොග</option><option value="out">තොග අවසන්</option><option value="available">තොග ඇත</option></select></div>
+  <div id="productRows" class="table-wrap"></div>
+ </section>
+ <section id="sales" class="tab hidden">
+  <div class="section-head page-head"><div><div class="eyebrow">FAST CHECKOUT</div><h1>ඉක්මන් විකුණුම</h1><p class="muted">භාණ්ඩය තෝරන්න, ප්‍රමාණය දාන්න, Save කරන්න. එච්චරයි.</p></div></div>
+  <div class="sale-layout"><form id="saleForm" class="surface sale-card"><div class="sale-step">01 <span>භාණ්ඩය තෝරන්න</span></div><label>භාණ්ඩය<select id="saleProduct" required></select></label><div id="saleStockHint" class="stock-hint">භාණ්ඩයක් තෝරන්න.</div><div class="sale-step">02 <span>විකුණුම් විස්තර</span></div><div class="qty-row"><label>විකුණන ප්‍රමාණය<input id="saleQty" type="number" min="1" step="1" value="1" required></label><label>එකක මිල (රු.)<input id="salePrice" type="number" min="0" step=".01" required></label></div><div class="sale-step">03 <span>ගෙවීම් ක්‍රමය</span></div><label>Payment<select id="salePayment"><option value="Cash">💵 Cash</option></select></label><div class="total-box"><span>මුළු මුදල</span><strong id="saleTotal">රු. 0.00</strong></div><button class="btn primary wide checkout" type="submit">✓ විකුණුවා – Save Sale</button><p id="saleMsg" class="msg"></p></form><aside class="surface sale-aside"><div class="eyebrow">QUICK REMINDER</div><h2>විකුණුම Save කළ විට</h2><ul><li>තොගයෙන් විකුණූ ප්‍රමාණය අඩු වෙනවා.</li><li>විකුණුම් වාර්තාවට එකතු වෙනවා.</li><li>Cash විකුණුම් එකතුව යාවත්කාලීන වෙනවා.</li><li>ලාභය ගණනය වෙනවා.</li></ul><div class="aside-note">භාණ්ඩයක් වැරදියට විකුණුවා නම් වාර්තාව පරීක්ෂා කරගන්න. Undo/Cancel පහසුකම ඊළඟ අදියරේ එක් කළ හැක.</div></aside></div>
+  <article class="surface"><div class="section-head"><h2>අද විකුණුම්</h2><span class="eyebrow">LATEST SALES</span></div><div id="todaySalesRows" class="rows"></div></article>
+ </section>
+ <section id="reports" class="tab hidden">
+  <div class="eyebrow">BUSINESS REPORTS</div><h1>විකුණුම් වාර්තා</h1><div class="report-controls"><label>දිනය<input id="reportDate" type="date"></label></div><div class="stats three"><article class="metric"><small>මුළු විකුණුම්</small><strong id="reportRevenue">රු. 0.00</strong></article><article class="metric"><small>දළ ලාභය</small><strong id="reportProfit">රු. 0.00</strong></article><article class="metric"><small>විකුණුම් ගණන</small><strong id="reportCount">0</strong></article></div><article class="surface"><div id="reportRows" class="rows"></div></article>
+ </section>
+</section>
+</main>
+<footer><span>✦ DHANAJAYA CLOTHY</span><small>Private Shop Management · Owner Access Only</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
